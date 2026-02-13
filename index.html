@@ -1,0 +1,167 @@
+
+<head>
+<title>My Valentine 💖</title>
+
+<style>
+body {
+  text-align: center;
+  background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+  font-family: Arial;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 100px;
+  color: white;
+  font-size: 40px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  margin: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yes {
+  background-color: red;
+  color: white;
+}
+
+#no {
+  background-color: white;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  color: white;
+  animation: float 6s linear infinite;
+}
+
+.love-text {
+  margin: 80px auto;
+  width: 80%;
+  max-width: 900px;
+  color: white;
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+.animated-title {
+  font-size: 60px;
+  font-weight: bold;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+.animated-bottom {
+  font-size: 40px;
+  font-weight: bold;
+  margin-top: 40px;
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff1493, 0 0 60px #ff0000;
+  }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? 💘</h1>
+
+<button id="yes" onclick="love()">Yes 💖</button>
+<button id="no" onmouseover="moveButton()">No 😈</button>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function love() {
+
+  document.body.innerHTML = `
+    <div class="love-text">
+
+      <div class="animated-title">My Valentine 💖</div>
+
+      <p>
+        Aya zin dyali, from the moment you came into my life, everything changed.
+        You are my happiness, my peace, my safe place, and my biggest blessing.
+        Every smile you give me makes my heart beat faster, and every moment with you
+        feels like a dream I never want to wake up from.
+      </p>
+
+      <p>
+        You are the most beautiful soul I have ever known. Your kindness, your laugh,
+        your eyes, your voice — everything about you is perfect to me.
+        When I think about the future, I see you in every part of it.
+        I see us laughing together, supporting each other, and building something beautiful.
+      </p>
+
+      <p>
+        No matter what happens, I promise to always stand by your side,
+        to protect you, respect you, and love you with all my heart.
+        You are not just my girlfriend, you are my best friend,
+        my partner, and the love of my life.
+      </p>
+
+      <p>
+        I love you more than words can explain, more than actions can show,
+        and more than time could ever measure.
+        You are my forever, Aya 💘
+      </p>
+
+      <div class="animated-bottom">I LOVE U AYA 💖</div>
+
+    </div>
+  `;
+}
+
+function moveButton() {
+  let x = Math.random() * window.innerWidth;
+  let y = Math.random() * window.innerHeight;
+  document.getElementById("no").style.left = x + "px";
+  document.getElementById("no").style.top = y + "px";
+}
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = (20 + Math.random() * 30) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
